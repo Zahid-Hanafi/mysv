@@ -22,7 +22,6 @@
 - [Project Structure](#project-structure)
 - [Running the Application](#running-the-application)
 - [Troubleshooting](#troubleshooting)
-- [Documentation](#documentation)
 - [License](#license)
 - [Author](#author)
 - [Acknowledgments](#acknowledgments)
@@ -258,7 +257,6 @@ mysv/
 │       ├── types.ts               # Core TypeScript domain models
 │       └── utils.ts               # Malaysia timezone (Asia/Kuala_Lumpur) date/time helpers
 ├── .env.example                   # Environment variable template (copy to .env.local)
-├── MYSV_HANDOVER_REPORT_A_TO_Z.md # Complete A-to-Z technical architecture & handover report
 ├── next.config.ts                 # Next.js configuration
 ├── package.json                   # Project dependencies and npm scripts
 └── tsconfig.json                  # TypeScript configuration
@@ -315,12 +313,6 @@ npm run start
 
 4. **Database Tables Not Showing in Supabase**
    - Make sure all SQL scripts in `supabase/migrations/` (`001`, `002`, and `apply_003_004_005_combined.sql`) have been executed in **Supabase Dashboard → SQL Editor** with Row Level Security enabled.
-
----
-
-## Documentation
-
-For an exhaustive deep-dive into every PostgreSQL column, RLS policy, API endpoint, mathematical formula, and seeded dataset metric, see [MYSV_HANDOVER_REPORT_A_TO_Z.md](./MYSV_HANDOVER_REPORT_A_TO_Z.md).
 
 ---
 

@@ -37,6 +37,9 @@ yarn-error.log*
 # editor
 .vscode/
 
+# local internal notes
+MYSV_HANDOVER_REPORT_A_TO_Z.md
+
 # vercel
 .vercel
 
