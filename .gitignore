@@ -39,6 +39,7 @@ yarn-error.log*
 
 # local internal notes
 MYSV_HANDOVER_REPORT_A_TO_Z.md
+AGENTS.md
 
 # vercel
 .vercel
