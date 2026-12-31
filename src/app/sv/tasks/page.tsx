@@ -439,7 +439,6 @@ export default function SVTasksPage() {
             const cat = CATEGORY_CONFIG[task.category] || CATEGORY_CONFIG.general
             const CatIcon = cat.icon
             const isCompleted = task.status === 'completed'
-            const isPending = task.status === 'pending'
             const isInProgress = task.status === 'in_progress'
             const isOverdue = task.due_date && new Date(task.due_date) < new Date() && !isCompleted
 
@@ -558,15 +557,6 @@ export default function SVTasksPage() {
                   </span>
 
                   <div className="flex gap-1.5">
-                    {isPending && (
-                      <button
-                        onClick={() => handleUpdateStatus(task, 'in_progress')}
-                        disabled={actionLoading === task.id}
-                        className="text-xs px-2.5 py-1 rounded-lg font-semibold bg-[#FDF2F4] hover:bg-[#721C24] hover:text-white text-[#721C24] border border-[#F5C2C7] transition-colors cursor-pointer"
-                      >
-                        Start
-                      </button>
-                    )}
                     {!isCompleted && (
                       <button
                         onClick={() => handleUpdateStatus(task, 'completed')}
