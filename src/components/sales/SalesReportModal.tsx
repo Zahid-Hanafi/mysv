@@ -216,7 +216,7 @@ export function SalesReportModal({
             (r.target_amount ?? 0).toFixed(2),
             `${r.achievement_pct ?? 0}%`,
             r.avg_transaction_value.toFixed(2),
-            escapeCsv(r.settled_timestamp || '—'),
+            escapeCsv(r.settled_timestamp || '-'),
           ].join(',')
         )
       }
@@ -234,7 +234,7 @@ export function SalesReportModal({
             `${r.conversion_rate}%`,
             r.sales_amount.toFixed(2),
             r.avg_transaction_value.toFixed(2),
-            escapeCsv(r.settled_timestamp || '—'),
+            escapeCsv(r.settled_timestamp || '-'),
           ].join(',')
         )
       }
@@ -319,7 +319,7 @@ export function SalesReportModal({
                 <td style="padding:7px 9px;border-bottom:1px solid #E8E1D6;text-align:right;">${r.conversion_rate.toFixed(1)}%</td>
                 <td style="padding:7px 9px;border-bottom:1px solid #E8E1D6;text-align:right;font-weight:700;color:#721C24;">${escapeHtml(formatRM(r.sales_amount))}</td>
                 <td style="padding:7px 9px;border-bottom:1px solid #E8E1D6;text-align:right;">${escapeHtml(formatRM(r.avg_transaction_value))}</td>
-                <td style="padding:7px 9px;border-bottom:1px solid #E8E1D6;font-size:9.5px;color:#524B4C;white-space:nowrap;">${escapeHtml(r.settled_timestamp || '—')}</td>
+                <td style="padding:7px 9px;border-bottom:1px solid #E8E1D6;font-size:9.5px;color:#524B4C;white-space:nowrap;">${escapeHtml(r.settled_timestamp || '-')}</td>
               </tr>`
             })
             .join('')
@@ -780,7 +780,7 @@ export function SalesReportModal({
                     Top Performing {report.report_type === 'yearly' ? 'Month' : report.report_type === 'daily' ? 'Outlet' : 'Day'}:
                   </span>
                   <span className="font-bold text-black">
-                    {report.summary.best_period_label} — {formatRM(report.summary.best_period_sales)}
+                    {report.summary.best_period_label} ({formatRM(report.summary.best_period_sales)})
                   </span>
                 </div>
               )}
@@ -872,7 +872,7 @@ export function SalesReportModal({
                                   {(r.achievement_pct ?? 0).toFixed(1)}%
                                 </span>
                               ) : (
-                                r.settled_timestamp || '—'
+                                r.settled_timestamp || '-'
                               )}
                             </td>
                           </tr>

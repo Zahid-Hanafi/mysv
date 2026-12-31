@@ -56,13 +56,13 @@ export function parseLeaveReason(
     const workerPart = raw.slice(0, markerIdx).trim()
     const embeddedReject = raw.slice(markerIdx + SV_REJECT_MARKER.length).trim()
     return {
-      workerReason: workerPart || '—',
+      workerReason: workerPart || '-',
       rejectionReason: req.rejection_reason?.trim() || embeddedReject || null,
     }
   }
 
   return {
-    workerReason: raw.trim() || '—',
+    workerReason: raw.trim() || '-',
     rejectionReason: req.rejection_reason?.trim() || null,
   }
 }

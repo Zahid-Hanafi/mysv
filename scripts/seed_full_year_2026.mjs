@@ -279,37 +279,37 @@ async function main() {
 
   const plannedLeaves = [
     // Jan
-    { wIdx: 0, start: '2026-01-19', end: '2026-01-20', status: 'approved', reason: 'Annual Leave — Attending cousin wedding ceremony in Ipoh, Perak.' },
+    { wIdx: 0, start: '2026-01-19', end: '2026-01-20', status: 'approved', reason: 'Annual Leave - Attending cousin wedding ceremony in Ipoh, Perak.' },
     { wIdx: 6, start: '2026-01-27', end: '2026-01-27', status: 'approved', reason: 'Personal annual leave for JPJ & bank documentation renewal.' },
     // Feb
     { wIdx: 4, start: '2026-02-16', end: '2026-02-18', status: 'approved', reason: 'Chinese New Year family reunion dinner & hometown travel to Penang.' },
     { wIdx: 1, start: '2026-02-17', end: '2026-02-18', status: 'rejected', reason: 'Short-notice holiday leave request (declined due to festive outlet minimum staffing quota).' },
     // Mar
-    { wIdx: 2, start: '2026-03-11', end: '2026-03-11', status: 'approved', reason: 'Medical Leave — High fever & flu (Klinik Mediviron Subang Jaya MC attached).' },
+    { wIdx: 2, start: '2026-03-11', end: '2026-03-11', status: 'approved', reason: 'Medical Leave - High fever & flu (Klinik Mediviron Subang Jaya MC attached).' },
     { wIdx: 6, start: '2026-03-23', end: '2026-03-24', status: 'approved', reason: 'Hari Raya Aidilfitri balik kampung annual leave approved in advance.' },
     // Apr
-    { wIdx: 3, start: '2026-04-14', end: '2026-04-15', status: 'approved', reason: 'Annual Leave — Family trip to Melaka.' },
+    { wIdx: 3, start: '2026-04-14', end: '2026-04-15', status: 'approved', reason: 'Annual Leave - Family trip to Melaka.' },
     { wIdx: 7, start: '2026-04-22', end: '2026-04-22', status: 'rejected', reason: 'Unplanned personal leave on monthly stock audit day; rescheduled to next week.' },
     // May
-    { wIdx: 5, start: '2026-05-06', end: '2026-05-07', status: 'approved', reason: 'Annual Leave — Family religious ceremony in Klang.' },
-    { wIdx: 0, start: '2026-05-20', end: '2026-05-20', status: 'approved', reason: 'Medical Leave — Dental wisdom tooth extraction recovery (MC verified).' },
+    { wIdx: 5, start: '2026-05-06', end: '2026-05-07', status: 'approved', reason: 'Annual Leave - Family religious ceremony in Klang.' },
+    { wIdx: 0, start: '2026-05-20', end: '2026-05-20', status: 'approved', reason: 'Medical Leave - Dental wisdom tooth extraction recovery (MC verified).' },
     // Jun
-    { wIdx: 1, start: '2026-06-10', end: '2026-06-12', status: 'approved', reason: 'Annual Leave — Mid-year school holiday family gathering in Johor Bahru.' },
+    { wIdx: 1, start: '2026-06-10', end: '2026-06-12', status: 'approved', reason: 'Annual Leave - Mid-year school holiday family gathering in Johor Bahru.' },
     { wIdx: 6, start: '2026-06-24', end: '2026-06-24', status: 'rejected', reason: 'Requested on regional hygiene audit day at Shah Alam Main Outlet.' },
     // Jul
-    { wIdx: 2, start: '2026-07-08', end: '2026-07-09', status: 'approved', reason: 'Annual Leave — Personal rest & parents medical checkup accompaniment.' },
-    { wIdx: 7, start: '2026-07-21', end: '2026-07-22', status: 'approved', reason: 'Annual Leave — Hometown visit to Kuantan.' },
+    { wIdx: 2, start: '2026-07-08', end: '2026-07-09', status: 'approved', reason: 'Annual Leave - Personal rest & parents medical checkup accompaniment.' },
+    { wIdx: 7, start: '2026-07-21', end: '2026-07-22', status: 'approved', reason: 'Annual Leave - Hometown visit to Kuantan.' },
     // Aug
-    { wIdx: 4, start: '2026-08-12', end: '2026-08-12', status: 'approved', reason: 'Medical Leave — Food poisoning (Klinik Kesihatan Petaling Jaya MC submitted).' },
-    { wIdx: 3, start: '2026-08-31', end: '2026-08-31', status: 'rejected', reason: 'Merdeka promo peak day — all retail outlets on full roster.' },
+    { wIdx: 4, start: '2026-08-12', end: '2026-08-12', status: 'approved', reason: 'Medical Leave - Food poisoning (Klinik Kesihatan Petaling Jaya MC submitted).' },
+    { wIdx: 3, start: '2026-08-31', end: '2026-08-31', status: 'rejected', reason: 'Merdeka promo peak day - all retail outlets on full roster.' },
     // Sep
-    { wIdx: 6, start: '2026-09-14', end: '2026-09-15', status: 'approved', reason: 'Annual Leave — Malaysia Day long weekend family break.' },
+    { wIdx: 6, start: '2026-09-14', end: '2026-09-15', status: 'approved', reason: 'Annual Leave - Malaysia Day long weekend family break.' },
     { wIdx: 5, start: '2026-09-24', end: '2026-09-25', status: 'approved', reason: 'Personal handover leave prior to study break.' },
     // Nov
-    { wIdx: 2, start: '2026-11-12', end: '2026-11-13', status: 'approved', reason: 'Annual Leave — Family convocation ceremony at UiTM Shah Alam.' },
+    { wIdx: 2, start: '2026-11-12', end: '2026-11-13', status: 'approved', reason: 'Annual Leave - Family convocation ceremony at UiTM Shah Alam.' },
     { wIdx: 7, start: '2026-11-25', end: '2026-11-25', status: 'rejected', reason: 'Peak Black Friday stock replenishment day at PJ Retail Centre.' },
     // Dec
-    { wIdx: 1, start: '2026-12-09', end: '2026-12-10', status: 'approved', reason: 'Annual Leave — Year-end clear annual leave quota.' },
+    { wIdx: 1, start: '2026-12-09', end: '2026-12-10', status: 'approved', reason: 'Annual Leave - Year-end clear annual leave quota.' },
     { wIdx: 4, start: '2026-12-29', end: '2026-12-30', status: 'pending', reason: 'Year-end family trip before New Year 2027 (handover arranged with Kamal).' },
   ]
 
@@ -637,7 +637,7 @@ async function main() {
     { m: 9, cat: 'inspection', pri: 'medium', st: 'completed', title: 'September First-Aid Kit & Burn Gel Replenishment Check', desc: 'Inspect first-aid box and replace depleted plasters and burn gel.', note: 'Restocked sterile gauze, plasters, and 2 burn gel sachets.' },
     { m: 10, cat: 'cleaning', pri: 'medium', st: 'completed', title: 'October Display Cake Chiller Glass & LED Strip Wipe-Down', desc: 'Clean anti-fog front glass and crumb trays on pastry showcase.', note: 'Showcase spotless and temperature verified at 4.0°C.' },
     { m: 11, cat: 'stock_take', pri: 'urgent', st: 'completed', title: 'November Pre-Year-End Full Store Asset & Equipment Tagging', desc: 'Verify asset serial stickers on grinders, blenders, chillers, and iPads.', note: 'All 19 outlet fixed assets verified and photographed.' },
-    { m: 11, cat: 'restock', pri: 'medium', st: 'cancelled', title: 'Limited-Edition Pumpkin Spice Syrup Restock (Discontinued)', desc: 'Replenish seasonal rack if supplier shipment arrives.', note: 'Cancelled — HQ concluded seasonal promotion early.' },
+    { m: 11, cat: 'restock', pri: 'medium', st: 'cancelled', title: 'Limited-Edition Pumpkin Spice Syrup Restock (Discontinued)', desc: 'Replenish seasonal rack if supplier shipment arrives.', note: 'Cancelled - HQ concluded seasonal promotion early.' },
     { m: 12, cat: 'stock_take', pri: 'urgent', st: 'completed', title: 'Mid-December Festive Packaging & Gift Card Count', desc: 'Audit holiday paper bags and gift card sleeves ahead of Christmas week.', note: 'Counted 320 sleeves; sufficient through Dec 31.' },
     { m: 12, cat: 'inspection', pri: 'high', st: 'in_progress', title: 'Year-End Closing Cold-Room & Dry-Store Compliance Check', desc: 'Inspect expiry dates on all dairy UHT cartons and sauces before FY2026 close.', note: null },
     { m: 12, cat: 'transfer_out', pri: 'high', st: 'pending', title: 'Year-End Inter-Branch Packaging Balancing Transfer', desc: 'Prepare 10 cartons of 16oz cold cups for New Year Eve peak traffic.', note: null },

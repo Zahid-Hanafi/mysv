@@ -226,7 +226,7 @@ export default function SVAttendancePage() {
       } else {
         setMessage(
           decision === 'approved'
-            ? 'Attendance reviewed & approved — flag cleared.'
+            ? 'Attendance reviewed & approved. Flag cleared.'
             : 'Attendance reviewed & marked as rejected / flagged.'
         )
         setReviewModal(null)
@@ -691,7 +691,7 @@ export default function SVAttendancePage() {
                       ) : (
                         <div className="text-xs text-[#524B4C] py-2">
                           {log.clock_in_within_radius === false
-                            ? 'Attempt blocked — outside branch radius'
+                            ? 'Attempt blocked (outside branch radius)'
                             : 'Not clocked in yet'}
                         </div>
                       )}

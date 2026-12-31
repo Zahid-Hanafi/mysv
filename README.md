@@ -1,4 +1,4 @@
-# MySV — Workforce Operations Management System
+# MySV - Workforce Operations Management System
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=flat-square&logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19.3-20232A?style=flat-square&logo=react)
@@ -31,33 +31,33 @@
 ## Features
 
 ### Role-Based Access & Security
-- **Strict Portal Isolation** — Separate **Supervisor (`/sv/*`)** and **Worker (`/worker/*`)** portals enforced by Next.js middleware (`src/proxy.ts`), Supabase Auth, and PostgreSQL Row Level Security (RLS).
-- **Deactivated Staff Lockout** — Deactivated workers are immediately blocked from signing in and redirected with a clear status notice.
-- **Private Signed Storage** — Confidential PDF payslips and timestamped workplace selfie photos are stored in private Supabase buckets and served exclusively via short-lived signed URLs.
+- **Strict Portal Isolation** - Separate **Supervisor (`/sv/*`)** and **Worker (`/worker/*`)** portals enforced by Next.js middleware (`src/proxy.ts`), Supabase Auth, and PostgreSQL Row Level Security (RLS).
+- **Deactivated Staff Lockout** - Deactivated workers are immediately blocked from signing in and redirected with a clear status notice.
+- **Private Signed Storage** - Confidential PDF payslips and timestamped workplace selfie photos are stored in private Supabase buckets and served exclusively via short-lived signed URLs.
 
 ### Supervisor Portal (`/sv/*`)
-- **Executive Dashboard** — Real-time KPI summary of active workers, today's shifts, pending leave approvals, flagged attendance incidents, and team notices.
-- **Staff & Branch Management** — Provision and edit worker profiles, configure outlet GPS coordinates and geofence radii (`20m–5000m`), and inspect scalable branch staff directories built for 100+ staff per outlet.
-- **Shift Schedule Timetable** — Weekly grid & list views filterable by **Outlet** (defaulting to Main Outlet) and **Morning / Evening** sessions, with PostgreSQL overlap conflict prevention (`23P01`), 1-click shift templates, and outlet-aware **Copy Last Week**.
-- **Task Management** — Assign branch-wide or individual worker duties (`Stock Take`, `Transfer Out`, `Restock`, `Cleaning`, `Maintenance`, `Inspection`, `General`) with priorities, due dates, and completion notes.
-- **Attendance Verification & Reporting** — Inspect live GPS punch-in/out records, detected street addresses, workplace selfies, worker remarks, and automatic flags for **Late Arrival** (≥ 1 min), **Early Punch-Out** (≥ 1 min), **Outside Radius**, or suspicious GPS. Export **Monthly Worker Attendance & Worked Hours Reports (PDF / Print & CSV)**.
-- **Sales & Settlement Analytics** — Set or update monthly outlet sales targets anytime, track live MTD %, Conversion Rate, and Average Basket (ATV), monitor staff closing attribution in the UI, and export **Daily, Weekly, Monthly, & Yearly Sales Reports** with clean vector bar charts (**PDF / Print & CSV**, excluding staff names from reports).
-- **Leave Requests** — Approve applications (with atomic cancellation of overlapping scheduled shifts) or reject using structured reason templates or a custom written reason.
-- **Payslips & Announcements** — Upload verified monthly PDF salary statements and broadcast pinned operational notices.
+- **Executive Dashboard** - Real-time KPI summary of active workers, today's shifts, pending leave approvals, flagged attendance incidents, and team notices.
+- **Staff & Branch Management** - Provision and edit worker profiles, configure outlet GPS coordinates and geofence radii (`20m–5000m`), and inspect scalable branch staff directories built for 100+ staff per outlet.
+- **Shift Schedule Timetable** - Weekly grid & list views filterable by **Outlet** (defaulting to Main Outlet) and **Morning / Evening** sessions, with PostgreSQL overlap conflict prevention (`23P01`), 1-click shift templates, and outlet-aware **Copy Last Week**.
+- **Task Management** - Assign branch-wide or individual worker duties (`Stock Take`, `Transfer Out`, `Restock`, `Cleaning`, `Maintenance`, `Inspection`, `General`) with priorities, due dates, and completion notes.
+- **Attendance Verification & Reporting** - Inspect live GPS punch-in/out records, detected street addresses, workplace selfies, worker remarks, and automatic flags for **Late Arrival** (≥ 1 min), **Early Punch-Out** (≥ 1 min), **Outside Radius**, or suspicious GPS. Export **Monthly Worker Attendance & Worked Hours Reports (PDF / Print & CSV)**.
+- **Sales & Settlement Analytics** - Set or update monthly outlet sales targets anytime, track live MTD %, Conversion Rate, and Average Basket (ATV), monitor staff closing attribution in the UI, and export **Daily, Weekly, Monthly, & Yearly Sales Reports** with clean vector bar charts (**PDF / Print & CSV**, excluding staff names from reports).
+- **Leave Requests** - Approve applications (with atomic cancellation of overlapping scheduled shifts) or reject using structured reason templates or a custom written reason.
+- **Payslips & Announcements** - Upload verified monthly PDF salary statements and broadcast pinned operational notices.
 
 ### Worker Portal (`/worker/*`)
-- **Live Attendance Verification (4-Step Clock-In / Clock-Out)** — Real-time Leaflet map that auto-refreshes GPS every **5 seconds** with a **Relocate My Location** button, auto-detected street address, remark box (mandatory outside branch radius), and live camera workplace selfie stamped with MYT date/time & GPS.
-- **My Shifts & Personal Attendance Reports** — View upcoming and past shifts (`Morning` / `Evening` badges, actual punch times, daily worked hours) and download personal **Monthly Attendance & Worked Hours Reports (PDF / CSV)**.
-- **Daily Settlement** — Submit or correct **Today's and Yesterday's** outlet closing figures (Traffic, Transactions, Sales RM), view Supervisor-set monthly targets (read-only) and live MTD progress, and generate outlet sales reports.
-- **Tasks, Leave, Payslips & Notices** — Update task progress, apply for leave and view Supervisor rejection reasons, download confidential monthly PDF payslips, and read company announcements.
+- **Live Attendance Verification (4-Step Clock-In / Clock-Out)** - Real-time Leaflet map that auto-refreshes GPS every **5 seconds** with a **Relocate My Location** button, auto-detected street address, remark box (mandatory outside branch radius), and live camera workplace selfie stamped with MYT date/time & GPS.
+- **My Shifts & Personal Attendance Reports** - View upcoming and past shifts (`Morning` / `Evening` badges, actual punch times, daily worked hours) and download personal **Monthly Attendance & Worked Hours Reports (PDF / CSV)**.
+- **Daily Settlement** - Submit or correct **Today's and Yesterday's** outlet closing figures (Traffic, Transactions, Sales RM), view Supervisor-set monthly targets (read-only) and live MTD progress, and generate outlet sales reports.
+- **Tasks, Leave, Payslips & Notices** - Update task progress, apply for leave and view Supervisor rejection reasons, download confidential monthly PDF payslips, and read company announcements.
 
 ---
 
 ## Requirements
 
 - **Node.js** 20.x or higher (includes `npm`)
-- **Supabase Project** (Free tier or higher — provides PostgreSQL database, Auth, and private Storage)
-- **Modern Web Browser** (Chrome, Edge, Safari, or Firefox — with Location/GPS & Camera permissions enabled for attendance testing)
+- **Supabase Project** (Free tier or higher - provides PostgreSQL database, Auth, and private Storage)
+- **Modern Web Browser** (Chrome, Edge, Safari, or Firefox - with Location/GPS & Camera permissions enabled for attendance testing)
 - *(No Laragon, Apache, PHP, or local MySQL installation is required)*
 
 ---
@@ -104,9 +104,9 @@ MySV uses **Supabase (PostgreSQL)** with **10 tables**, triggers, stored procedu
 
 Open **Supabase Dashboard → SQL Editor → New query** and execute the migration files in order:
 
-1. `supabase/migrations/001_init_mysv.sql` — Core schema (`branches`, `users`, `shifts`, `attendance_logs`, `leave_requests`, `payslips`, `announcements`), RLS, triggers, and RPCs
-2. `supabase/migrations/002_tasks_module.sql` — Operational `tasks` table and RLS policies
-3. `supabase/migrations/apply_003_004_005_combined.sql` — Attendance verification columns + `attendance-evidence` bucket, `leave_requests.rejection_reason`, and `branch_sales_targets` + `daily_sales_settlements` tables *(choose **Run and enable RLS** if prompted by Supabase)*
+1. `supabase/migrations/001_init_mysv.sql` - Core schema (`branches`, `users`, `shifts`, `attendance_logs`, `leave_requests`, `payslips`, `announcements`), RLS, triggers, and RPCs
+2. `supabase/migrations/002_tasks_module.sql` - Operational `tasks` table and RLS policies
+3. `supabase/migrations/apply_003_004_005_combined.sql` - Attendance verification columns + `attendance-evidence` bucket, `leave_requests.rejection_reason`, and `branch_sales_targets` + `daily_sales_settlements` tables *(choose **Run and enable RLS** if prompted by Supabase)*
 
 *(Individual migration files `003_attendance_verification.sql`, `004_leave_rejection_reason.sql`, and `005_sales_settlement_module.sql` are also included separately for granular deployments.)*
 
@@ -175,24 +175,24 @@ The database is seeded across **3 retail outlets** (*Shah Alam Main Outlet*, *Su
 
 1. Start the development server with `npm run dev`
 2. Open the application at `http://localhost:3000`
-3. Log in — the system automatically routes you to `/sv/dashboard` (Supervisor) or `/worker/dashboard` (Worker)
+3. Log in - the system automatically routes you to `/sv/dashboard` (Supervisor) or `/worker/dashboard` (Worker)
 
 ### For Supervisors (`/sv/*`)
 
-1. **Dashboard** — Monitor daily KPIs, today's roster, and flagged attendance alerts
-2. **My Workers & Branches** — Add/edit staff profiles, set outlet geofences, and search branch rosters
-3. **Shifts** — Filter by outlet and Morning/Evening sessions, add shifts using quick templates, or copy last week's timetable
-4. **Tasks** — Delegate branch-wide or worker-specific tasks and review completion notes
-5. **Attendance** — Filter flagged, late, early-out, outside-radius, or remarked logs; inspect selfies & street addresses; approve/reject flags; and export monthly worked-hours reports
-6. **Sales & Settlement** — Update monthly outlet targets, monitor daily closings & MTD %, and export Daily/Weekly/Monthly/Yearly reports with charts
-7. **Leave Requests, Payslips & Announcements** — Review leave applications, upload PDF payslips, and post pinned notices
+1. **Dashboard** - Monitor daily KPIs, today's roster, and flagged attendance alerts
+2. **My Workers & Branches** - Add/edit staff profiles, set outlet geofences, and search branch rosters
+3. **Shifts** - Filter by outlet and Morning/Evening sessions, add shifts using quick templates, or copy last week's timetable
+4. **Tasks** - Delegate branch-wide or worker-specific tasks and review completion notes
+5. **Attendance** - Filter flagged, late, early-out, outside-radius, or remarked logs; inspect selfies & street addresses; approve/reject flags; and export monthly worked-hours reports
+6. **Sales & Settlement** - Update monthly outlet targets, monitor daily closings & MTD %, and export Daily/Weekly/Monthly/Yearly reports with charts
+7. **Leave Requests, Payslips & Announcements** - Review leave applications, upload PDF payslips, and post pinned notices
 
 ### For Workers (`/worker/*`)
 
-1. **Dashboard** — Clock in/out using the live 5-second refreshing GPS map, auto-detected street address, remark box, and selfie verification
-2. **My Shifts** — Review scheduled Morning/Evening shifts and download your personal monthly attendance report
-3. **Daily Settlement** — Submit or correct Today's/Yesterday's outlet Traffic, Transactions, and Sales (RM), track MTD progress, and download outlet sales reports
-4. **Tasks, Leave, Payslips & Notices** — Update task status, apply for leave (with visibility into supervisor rejection reasons), download PDF payslips, and read notices
+1. **Dashboard** - Clock in/out using the live 5-second refreshing GPS map, auto-detected street address, remark box, and selfie verification
+2. **My Shifts** - Review scheduled Morning/Evening shifts and download your personal monthly attendance report
+3. **Daily Settlement** - Submit or correct Today's/Yesterday's outlet Traffic, Transactions, and Sales (RM), track MTD progress, and download outlet sales reports
+4. **Tasks, Leave, Payslips & Notices** - Update task status, apply for leave (with visibility into supervisor rejection reasons), download PDF payslips, and read notices
 
 ### Workflow Examples
 
@@ -292,7 +292,7 @@ npm run start
 1. Push the repository to GitHub (`.env.local` is ignored automatically)
 2. Import the repository at [vercel.com](https://vercel.com)
 3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` under **Project Settings → Environment Variables**
-4. Deploy — Vercel provides automatic HTTPS so live mobile GPS and WebRTC selfie camera work seamlessly on any smartphone anywhere
+4. Deploy - Vercel provides automatic HTTPS so live mobile GPS and WebRTC selfie camera work seamlessly on any smartphone anywhere
 
 ---
 
@@ -303,7 +303,7 @@ npm run start
    - Restart `npm run dev` after editing `.env.local`
 
 2. **Live Camera or GPS Blocked on Mobile LAN IP**
-   - Mobile browsers restrict live WebRTC (`getUserMedia`) on non-HTTPS local IPs (`http://192.168.x.x:3000`). Use the built-in **Take Selfie / Camera Capture** fallback button inside the attendance modal, or deploy to Vercel for HTTPS.
+   - For anti-fraud security, photo uploads from device storage/gallery are disabled - attendance selfies require live camera access (`getUserMedia`). Mobile browsers require HTTPS (or `localhost`) for live camera access, so deploy to **Vercel** (free HTTPS) when testing on smartphones.
 
 3. **Port 3000 Already in Use**
    - Close any existing `npm run dev` terminal (`Ctrl + C`), or start on another port:

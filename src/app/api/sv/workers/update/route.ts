@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { validatePasswordStrength } from '@/lib/password-policy'
 
 export async function POST(request: NextRequest) {
   try {
@@ -43,8 +44,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Phone number is required' }, { status: 400 })
     }
 
-    if (password && (typeof password !== 'string' || password.length < 6)) {
-      return NextResponse.json({ error: 'Password must be at least 6 characters' }, { status: 400 })
+    const cleanedPassword = typeof password === 'string' ? password.trim() : ''
+    if (cleanedPassword.length > 0) {
+      const passwordCheck = validatePasswordStrength(cleanedPassword)
+      if (!passwordCheck.valid) {
+        return NextResponse.json({ error: passwordCheck.error }, { status: 400 })
+      }
     }
 
     // 4. Verify target worker belongs to this supervisor
@@ -91,8 +96,8 @@ export async function POST(request: NextRequest) {
     if (trimmedEmail !== targetWorker.email) {
       authUpdatePayload.email = trimmedEmail
     }
-    if (password && password.trim().length >= 6) {
-      authUpdatePayload.password = password.trim()
+    if (cleanedPassword.length > 0) {
+      authUpdatePayload.password = cleanedPassword
     }
     authUpdatePayload.user_metadata = { name: name.trim(), role: 'worker' }
 

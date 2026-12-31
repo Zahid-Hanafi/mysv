@@ -69,7 +69,7 @@ export interface SalesOutletBreakdown {
 }
 
 /**
- * Report breakdown row — strictly omits worker names (`submitted_by_name` / `updated_by_name`)
+ * Report breakdown row: strictly omits worker names (`submitted_by_name` / `updated_by_name`)
  * per privacy & operational reporting requirement.
  */
 export interface SalesReportRow {
@@ -89,7 +89,7 @@ export interface SalesReportRow {
 
 export interface SalesReportPayload {
   report_type: SalesReportType
-  report_title: string       // e.g. "Daily Report — 2026", "Yearly Report — 2026"
+  report_title: string       // e.g. "Daily Report (2026)", "Yearly Report (2026)"
   report_subtitle: string    // e.g. "Wednesday, 30 December 2026"
   year: number
   date_range_label: string

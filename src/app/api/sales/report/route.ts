@@ -165,7 +165,7 @@ export async function GET(request: NextRequest) {
       targetMonthKey = validDate.slice(0, 7)
       mtdStart = `${targetMonthKey}-01`
       mtdEnd = validDate
-      reportTitle = `Daily Report — ${year}`
+      reportTitle = `Daily Report (${year})`
       reportSubtitle = formatLongDateMYT(validDate)
       dateRangeLabel = formatShortDateMYT(validDate)
       const mIdx = Number(targetMonthKey.slice(5, 7)) - 1
@@ -179,7 +179,7 @@ export async function GET(request: NextRequest) {
       targetMonthKey = endDate.slice(0, 7)
       mtdStart = `${targetMonthKey}-01`
       mtdEnd = endDate
-      reportTitle = `Weekly Report — ${year}`
+      reportTitle = `Weekly Report (${year})`
       dateRangeLabel = `${formatShortDateMYT(startDate)} – ${formatShortDateMYT(endDate)}`
       reportSubtitle = dateRangeLabel
       const mIdx = Number(targetMonthKey.slice(5, 7)) - 1
@@ -197,7 +197,7 @@ export async function GET(request: NextRequest) {
       targetMonthKey = validMonth
       mtdStart = startDate
       mtdEnd = endDate
-      reportTitle = `Monthly Report — ${year}`
+      reportTitle = `Monthly Report (${year})`
       reportSubtitle = `${LONG_MONTHS[mNum - 1]} ${year}`
       dateRangeLabel = `${startDate} to ${endDate}`
       targetLabel = `Month Target (${LONG_MONTHS[mNum - 1]} ${year})`
@@ -211,7 +211,7 @@ export async function GET(request: NextRequest) {
       mtdStart = startDate
       mtdEnd = endDate
       targetMonthKey = String(year)
-      reportTitle = `Yearly Report — ${year}`
+      reportTitle = `Yearly Report (${year})`
       reportSubtitle = `Full Year ${year} (January – December ${year})`
       dateRangeLabel = `01 Jan ${year} – 31 Dec ${year}`
       targetLabel = `Annual Target (${year})`

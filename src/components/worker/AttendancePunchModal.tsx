@@ -16,7 +16,6 @@ import {
   RotateCcw,
   MessageSquareText,
   ShieldCheck,
-  Upload,
 } from 'lucide-react'
 import { Shift, ClockInOutResponse } from '@/lib/types'
 import {
@@ -106,7 +105,6 @@ export function AttendancePunchModal({
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
-  const fileInputRef = useRef<HTMLInputElement | null>(null)
   const gpsInFlightRef = useRef(false)
 
   const stopCameraStream = useCallback(() => {
@@ -263,7 +261,7 @@ export function AttendancePunchModal({
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           throw new Error(
-            'Live webcam stream requires HTTPS or localhost. Use the camera button below to capture directly.'
+            'Live camera stream requires HTTPS or localhost. Please open MySV on a secure connection and allow camera permission.'
           )
         }
 
@@ -289,8 +287,10 @@ export function AttendancePunchModal({
       } catch (err: unknown) {
         const msg =
           err instanceof Error && err.name === 'NotAllowedError'
-            ? 'Camera permission denied. Please allow camera access or take a selfie using your device camera below.'
-            : 'Live camera preview unavailable on this connection. Tap "Use Device Camera" below to snap your selfie.'
+            ? 'Camera permission denied. Please allow camera access in your browser settings and tap "Open Live Camera" to retry.'
+            : !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia
+              ? 'Live camera requires HTTPS or localhost. Please access MySV via a secure connection to take a live workplace selfie.'
+              : 'Unable to start live camera. Ensure your camera is not in use by another app and tap "Open Live Camera" to retry.'
         setCameraError(msg)
       } finally {
         setCameraLoading(false)
@@ -386,59 +386,6 @@ export function AttendancePunchModal({
     )
   }
 
-  function handleNativeCameraFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    const img = new Image()
-    const tempUrl = URL.createObjectURL(file)
-    img.onload = () => {
-      const maxDim = 1080
-      let width = img.width
-      let height = img.height
-      if (width > maxDim || height > maxDim) {
-        const ratio = Math.min(maxDim / width, maxDim / height)
-        width = Math.round(width * ratio)
-        height = Math.round(height * ratio)
-      }
-      const canvas = document.createElement('canvas')
-      canvas.width = width
-      canvas.height = height
-      const ctx = canvas.getContext('2d')
-      if (ctx) {
-        ctx.drawImage(img, 0, 0, width, height)
-        stampVerificationFooter(canvas, ctx)
-        canvas.toBlob(
-          (blob) => {
-            URL.revokeObjectURL(tempUrl)
-            const finalBlob = blob || file
-            setSelfieBlob(finalBlob)
-            setSelfiePreviewUrl((prev) => {
-              if (prev) URL.revokeObjectURL(prev)
-              return URL.createObjectURL(finalBlob)
-            })
-            stopCameraStream()
-          },
-          'image/jpeg',
-          0.86
-        )
-      } else {
-        URL.revokeObjectURL(tempUrl)
-        setSelfieBlob(file)
-        setSelfiePreviewUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev)
-          return URL.createObjectURL(file)
-        })
-      }
-    }
-    img.onerror = () => {
-      URL.revokeObjectURL(tempUrl)
-      setCameraError('Could not process selected photo. Please try again.')
-    }
-    img.src = tempUrl
-    e.target.value = ''
-  }
-
   function handleRetakeSelfie() {
     setSelfieBlob(null)
     setSelfiePreviewUrl((prev) => {
@@ -499,7 +446,7 @@ export function AttendancePunchModal({
     // Ensure GPS fix isn't stale (> 20s old)
     if (Date.now() - gpsFix.updatedAt > 20000) {
       acquireLiveGps(true)
-      setSubmitError('Refreshing live GPS position to ensure accuracy — please tap Confirm again.')
+      setSubmitError('Refreshing live GPS position to ensure accuracy. Please tap Confirm again.')
       return
     }
 
@@ -833,16 +780,6 @@ export function AttendancePunchModal({
               )}
             </div>
 
-            {/* Hidden fallback native mobile camera input */}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              capture="user"
-              onChange={handleNativeCameraFile}
-              className="hidden"
-            />
-
             {/* State A: Selfie Captured Preview */}
             {selfiePreviewUrl ? (
               <div className="rounded-xl overflow-hidden border border-emerald-300 bg-neutral-950 relative">
@@ -916,10 +853,10 @@ export function AttendancePunchModal({
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-black">
-                    Camera verification required at workplace station
+                    Live camera verification required at workplace station
                   </p>
                   <p className="text-[11px] text-[#524B4C] mt-0.5">
-                    Your photo will be visible to your supervisor along with your timestamp and address.
+                    Photo uploads from gallery or device storage are disabled. Snap a live selfie to verify your presence.
                   </p>
                 </div>
 
@@ -929,12 +866,12 @@ export function AttendancePunchModal({
                   </p>
                 )}
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+                <div className="flex items-center justify-center pt-1">
                   <button
                     type="button"
                     onClick={() => startCamera(facingMode)}
                     disabled={cameraLoading}
-                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#721C24] hover:bg-[#58151C] text-white border border-[#D4AF37]/40 flex items-center justify-center gap-2 shadow-xs transition-colors"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#721C24] hover:bg-[#58151C] text-white border border-[#D4AF37]/40 flex items-center justify-center gap-2 shadow-xs transition-colors"
                   >
                     {cameraLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
@@ -942,15 +879,6 @@ export function AttendancePunchModal({
                       <Camera className="w-4 h-4 text-[#D4AF37]" />
                     )}
                     <span>Open Live Camera</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#FEF9E7] text-black border border-[var(--border)] hover:border-[#D4AF37] flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-[#856404]" />
-                    <span>Use Device Camera</span>
                   </button>
                 </div>
               </div>

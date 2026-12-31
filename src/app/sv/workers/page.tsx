@@ -5,10 +5,11 @@ import { createClient } from '@/lib/supabase/client'
 import { User, Branch } from '@/lib/types'
 import {
   Users, UserPlus, Phone, Mail, MapPin, Loader2, CheckCircle2,
-  XCircle, Power, AlertCircle, X, Shield, Search, Edit2
+  XCircle, Power, AlertCircle, X, Search, Edit2, Eye, EyeOff, Check
 } from 'lucide-react'
 import { GridSkeleton } from '@/components/ui/Skeleton'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
+import { validatePasswordStrength } from '@/lib/password-policy'
 
 export default function SVWorkersPage() {
   const supabase = createClient()
@@ -24,6 +25,7 @@ export default function SVWorkersPage() {
   const [formName, setFormName] = useState('')
   const [formEmail, setFormEmail] = useState('')
   const [formPassword, setFormPassword] = useState('Password123!')
+  const [showCreatePassword, setShowCreatePassword] = useState(true)
   const [formPhone, setFormPhone] = useState('')
   const [formBranchId, setFormBranchId] = useState('')
   const [formLoading, setFormLoading] = useState(false)
@@ -40,6 +42,7 @@ export default function SVWorkersPage() {
   const [editPhone, setEditPhone] = useState('')
   const [editBranchId, setEditBranchId] = useState('')
   const [editPassword, setEditPassword] = useState('')
+  const [showEditPassword, setShowEditPassword] = useState(false)
   const [editIsActive, setEditIsActive] = useState(true)
   const [editLoading, setEditLoading] = useState(false)
   const [editError, setEditError] = useState('')
@@ -87,10 +90,21 @@ export default function SVWorkersPage() {
     setTimeout(() => setToastMessage(''), 4000)
   }
 
+  const createPasswordValidation = validatePasswordStrength(formPassword)
+  const editPasswordTrimmed = editPassword.trim()
+  const editPasswordValidation = validatePasswordStrength(editPasswordTrimmed)
+
   async function handleCreateWorker(e: React.FormEvent) {
     e.preventDefault()
-    setFormLoading(true)
     setFormError('')
+
+    const pwCheck = validatePasswordStrength(formPassword)
+    if (!pwCheck.valid) {
+      setFormError(pwCheck.error || 'Password does not meet security requirements.')
+      return
+    }
+
+    setFormLoading(true)
 
     try {
       const res = await fetch('/api/sv/workers/create', {
@@ -152,6 +166,7 @@ export default function SVWorkersPage() {
     setEditPhone(worker.phone || '')
     setEditBranchId(worker.branch_id || '')
     setEditPassword('')
+    setShowEditPassword(false)
     setEditIsActive(worker.is_active)
     setEditError('')
     setShowEditModal(true)
@@ -161,8 +176,18 @@ export default function SVWorkersPage() {
     e.preventDefault()
     if (!editingWorker) return
 
-    setEditLoading(true)
     setEditError('')
+
+    const cleanedPw = editPassword.trim()
+    if (cleanedPw.length > 0) {
+      const pwCheck = validatePasswordStrength(cleanedPw)
+      if (!pwCheck.valid) {
+        setEditError(pwCheck.error || 'New password does not meet security requirements.')
+        return
+      }
+    }
+
+    setEditLoading(true)
 
     try {
       const res = await fetch('/api/sv/workers/update', {
@@ -412,7 +437,7 @@ export default function SVWorkersPage() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div
-            className="glass rounded-2xl max-w-md w-full p-6 shadow-2xl relative"
+            className="glass rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
             style={{ border: '1px solid var(--border)' }}
           >
             <div className="flex items-center justify-between mb-4">
@@ -473,15 +498,47 @@ export default function SVWorkersPage() {
 
               <div>
                 <label className="block text-xs font-medium mb-1" style={{ color: 'var(--muted-foreground)' }}>
-                  Initial Password * (min 6 characters)
+                  Initial Password * <span className="font-normal">(min 8 chars, A–Z, 0–9, symbol)</span>
                 </label>
-                <input
-                  type="text"
-                  value={formPassword}
-                  onChange={e => setFormPassword(e.target.value)}
-                  placeholder="Password123!"
-                  required
-                />
+                <div className="relative">
+                  <input
+                    type={showCreatePassword ? 'text' : 'password'}
+                    value={formPassword}
+                    onChange={e => setFormPassword(e.target.value)}
+                    placeholder="e.g. Password123!"
+                    required
+                    className="pr-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCreatePassword(prev => !prev)}
+                    aria-label={showCreatePassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#524B4C] hover:text-black cursor-pointer"
+                  >
+                    {showCreatePassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-xl bg-[#FAF9F9] border border-[var(--border)] p-2.5">
+                  {createPasswordValidation.checks.map(rule => (
+                    <div
+                      key={rule.key}
+                      className={`flex items-center gap-1.5 text-[11px] font-medium ${
+                        rule.passed ? 'text-emerald-700' : 'text-[#524B4C]'
+                      }`}
+                    >
+                      <span
+                        className={`w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0 ${
+                          rule.passed
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-[#E8E1D6] text-[#524B4C]'
+                        }`}
+                      >
+                        <Check className="w-2.5 h-2.5" />
+                      </span>
+                      <span className="truncate">{rule.label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div>
@@ -645,15 +702,48 @@ export default function SVWorkersPage() {
 
               <div>
                 <label className="block text-xs font-semibold mb-1" style={{ color: 'var(--muted-foreground)' }}>
-                  Reset Password <span className="font-normal text-[#524B4C]">(optional - leave blank to keep current)</span>
+                  Reset Password <span className="font-normal text-[#524B4C]">(optional, leave blank to keep current)</span>
                 </label>
-                <input
-                  type="password"
-                  value={editPassword}
-                  onChange={e => setEditPassword(e.target.value)}
-                  placeholder="Enter new password (min 6 chars)"
-                  minLength={6}
-                />
+                <div className="relative">
+                  <input
+                    type={showEditPassword ? 'text' : 'password'}
+                    value={editPassword}
+                    onChange={e => setEditPassword(e.target.value)}
+                    placeholder="Enter new strong password (8+ chars)"
+                    className="pr-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowEditPassword(prev => !prev)}
+                    aria-label={showEditPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#524B4C] hover:text-black cursor-pointer"
+                  >
+                    {showEditPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                {editPasswordTrimmed.length > 0 && (
+                  <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-xl bg-[#FAF9F9] border border-[var(--border)] p-2.5">
+                    {editPasswordValidation.checks.map(rule => (
+                      <div
+                        key={rule.key}
+                        className={`flex items-center gap-1.5 text-[11px] font-medium ${
+                          rule.passed ? 'text-emerald-700' : 'text-[#524B4C]'
+                        }`}
+                      >
+                        <span
+                          className={`w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0 ${
+                            rule.passed
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-[#E8E1D6] text-[#524B4C]'
+                          }`}
+                        >
+                          <Check className="w-2.5 h-2.5" />
+                        </span>
+                        <span className="truncate">{rule.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Account Status Switch */}
@@ -661,7 +751,7 @@ export default function SVWorkersPage() {
                 <div>
                   <div className="text-xs font-semibold text-black">Account Active Status</div>
                   <div className="text-[11px] text-[#524B4C]">
-                    {editIsActive ? 'Worker can log in and clock attendance' : 'Account deactivated — login blocked'}
+                    {editIsActive ? 'Worker can log in and clock attendance' : 'Account deactivated (login blocked)'}
                   </div>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">

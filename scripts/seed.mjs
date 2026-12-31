@@ -1,5 +1,5 @@
 // ============================================================================
-// scripts/seed.mjs — Idempotent Clean Seed Script for MySV Production Prototype
+// scripts/seed.mjs - Idempotent Clean Seed Script for MySV Production Prototype
 // ============================================================================
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'fs'
@@ -284,7 +284,7 @@ async function runSeed() {
       sv_id: svId,
       start_date: '2026-10-24',
       end_date: '2026-10-25',
-      reason: 'Medical Leave — Acute gastroenteritis (Klinik Kesihatan MC verified and uploaded).',
+      reason: 'Medical Leave - Acute gastroenteritis (Klinik Kesihatan MC verified and uploaded).',
       status: 'approved',
     },
   ])

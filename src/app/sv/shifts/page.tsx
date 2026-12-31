@@ -1123,7 +1123,7 @@ export default function SVShiftsPage() {
                       const isHome = w.branch_id === formBranchId
                       return (
                         <option key={w.id} value={w.id}>
-                          {w.name} — {isHome ? 'Assigned to this Outlet' : `Reliever (${wBranch?.name ?? 'Other'})`}
+                          {w.name} ({isHome ? 'Assigned to this Outlet' : `Reliever, ${wBranch?.name ?? 'Other'}`})
                         </option>
                       )
                     })}

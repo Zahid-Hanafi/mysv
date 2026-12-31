@@ -154,7 +154,7 @@ export function buildPrimarySalesChartSvg(report: SalesReportPayload): string {
     report_type === 'yearly'
       ? `Monthly Sales Performance (${report.year})`
       : report_type === 'monthly'
-        ? `Daily Sales Performance — ${report.report_subtitle}`
+        ? `Daily Sales Performance (${report.report_subtitle})`
         : `Weekly Daily Sales Breakdown (${report.date_range_label})`
 
   return `

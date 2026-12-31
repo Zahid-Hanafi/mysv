@@ -190,10 +190,10 @@ export function MonthlyAttendanceReportModal({
           escapeCsvCell(r.branchName),
           escapeCsvCell(`${formatTimeMYT(r.shiftStartIso)} - ${formatTimeMYT(r.shiftEndIso)}`),
           escapeCsvCell(formatWorkedHoursShort(r.scheduledMinutes)),
-          escapeCsvCell(r.clockInTime ? formatTimeMYT(r.clockInTime) : '—'),
-          escapeCsvCell(r.clockInAddress || '—'),
-          escapeCsvCell(r.clockOutTime ? formatTimeMYT(r.clockOutTime) : '—'),
-          escapeCsvCell(r.clockOutAddress || '—'),
+          escapeCsvCell(r.clockInTime ? formatTimeMYT(r.clockInTime) : '-'),
+          escapeCsvCell(r.clockInAddress || '-'),
+          escapeCsvCell(r.clockOutTime ? formatTimeMYT(r.clockOutTime) : '-'),
+          escapeCsvCell(r.clockOutAddress || '-'),
           escapeCsvCell(formatWorkedHoursShort(r.workedMinutes)),
           escapeCsvCell(r.workedMinutes),
           escapeCsvCell(r.lateMinutes),
@@ -301,7 +301,7 @@ export function MonthlyAttendanceReportModal({
                   </td>
                   <td style="padding:8px 10px;border-bottom:1px solid #E8E1D6;">
                     <div style="font-weight:600;">${
-                      r.clockInTime ? escapeHtml(formatTimeMYT(r.clockInTime)) : '—'
+                      r.clockInTime ? escapeHtml(formatTimeMYT(r.clockInTime)) : '-'
                     }</div>
                     ${
                       r.clockInAddress
@@ -313,7 +313,7 @@ export function MonthlyAttendanceReportModal({
                   </td>
                   <td style="padding:8px 10px;border-bottom:1px solid #E8E1D6;">
                     <div style="font-weight:600;">${
-                      r.clockOutTime ? escapeHtml(formatTimeMYT(r.clockOutTime)) : '—'
+                      r.clockOutTime ? escapeHtml(formatTimeMYT(r.clockOutTime)) : '-'
                     }</div>
                     ${
                       r.clockOutAddress
@@ -355,7 +355,7 @@ export function MonthlyAttendanceReportModal({
                   lv.start_date
                 )} to ${escapeHtml(lv.end_date)}</strong> [${escapeHtml(
                   lv.status.toUpperCase()
-                )}] — ${escapeHtml(lv.reason)}</div>`
+                )}]: ${escapeHtml(lv.reason)}</div>`
             )
             .join('')}
         </div>
@@ -797,7 +797,7 @@ export function MonthlyAttendanceReportModal({
                                   {formatTimeMYT(r.clockInTime)}
                                 </span>
                               ) : (
-                                <span className="text-neutral-400">—</span>
+                                <span className="text-neutral-400">-</span>
                               )}
                             </td>
                             <td className="py-2.5 px-3 whitespace-nowrap">
@@ -806,7 +806,7 @@ export function MonthlyAttendanceReportModal({
                                   {formatTimeMYT(r.clockOutTime)}
                                 </span>
                               ) : (
-                                <span className="text-neutral-400">—</span>
+                                <span className="text-neutral-400">-</span>
                               )}
                             </td>
                             <td className="py-2.5 px-3 whitespace-nowrap font-bold text-[#721C24]">
